@@ -1,0 +1,25 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+        ai: [6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm install --no-save ai@${{ matrix.ai }}
+      - run: npm run typecheck
+        if: matrix.ai == 7
+      - run: npx vitest run test/tools.test.ts
+      - run: npm test
+        if: matrix.ai == 7
+      - run: npm run build
