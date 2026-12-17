@@ -1,4 +1,10 @@
-# @tiny-fish/ai-sdk
+# Superseded
+
+This was a prototype. The official TinyFish package for the Vercel AI SDK is `@tiny-fish/ai-sdk` in [tinyfish-io/tinyfish-web-agent-integrations/ai-sdk](https://github.com/tinyfish-io/tinyfish-web-agent-integrations/tree/main/ai-sdk). Use that one.
+
+---
+
+# Prototype notes
 
 [TinyFish](https://docs.tinyfish.ai) web search and page fetch tools for the [Vercel AI SDK](https://ai-sdk.dev).
 
